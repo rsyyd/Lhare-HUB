@@ -162,7 +162,7 @@ _G.UDim2, _G.UDim, _G.Color3, _G.Enum = Udim2, Ud, C3, Enum
 _G.task, _G.warn, _G.tick = task, warn, tick
 _G.getgenv = function() return _G end
 
-local ok, err = pcall(dofile, "./bloxfruits.lua")
+local ok, err = pcall(dofile, "./lharehub.lua")
 if not ok then fail("load error: " .. tostring(err)) end
 
 local function findFlag(fn)

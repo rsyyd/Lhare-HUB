@@ -5,7 +5,7 @@ Script client-side, style Maru HUB: window gelap, rail tab, toggle pill, bisa di
 ## Pakai
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/rsyyd/Lhare-HUB/main/bloxfruits.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/rsyyd/Lhare-HUB/main/lharehub.lua"))()
 ```
 
 Atau executor: paste isi `bloxfruits.lua` → Execute. Butuh executor yang support `loadstring` (Delta/Codex/Arceus mobile).

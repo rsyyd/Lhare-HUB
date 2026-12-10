@@ -2,7 +2,7 @@
 	MaruClone - Blox Fruits
 	Client-side utility hub. Mobile friendly, no external UI lib.
 	Loader:
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/rsyyd/Lhare-HUB/main/bloxfruits.lua"))()
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/rsyyd/Lhare-HUB/main/lharehub.lua"))()
 ]]
 
 if getgenv().MaruClone then pcall(function() getgenv().MaruClone.unload() end) end
