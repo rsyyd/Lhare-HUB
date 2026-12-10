@@ -1,11 +1,11 @@
 --[[
-	MaruClone - Blox Fruits
+	LhareHUB - Blox Fruits
 	Client-side utility hub. Mobile friendly, no external UI lib.
 	Loader:
 		loadstring(game:HttpGet("https://raw.githubusercontent.com/rsyyd/Lhare-HUB/main/lharehub.lua"))()
 ]]
 
-if getgenv().MaruClone then pcall(function() getgenv().MaruClone.unload() end) end
+if getgenv().LhareHUB then pcall(function() getgenv().LhareHUB.unload() end) end
 
 local Players      = game:GetService("Players")
 local RS           = game:GetService("ReplicatedStorage")
@@ -28,7 +28,7 @@ local Notify = function(t, d)
 end
 
 if not Places[game.PlaceId] then
-	Notify("MaruClone", "Bukan map Blox Fruits")
+	Notify("LhareHUB", "Bukan map Blox Fruits")
 	return
 end
 
@@ -280,7 +280,7 @@ local THEME = {
 }
 
 local gui = inst("ScreenGui", {
-	Name = "MaruClone", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 999,
+	Name = "LhareHUB", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 999,
 }, LP:WaitForChild("PlayerGui"))
 
 local win = inst("Frame", {
@@ -297,7 +297,7 @@ local bar = inst("Frame", {
 inst("TextLabel", {
 	Size = UDim2.new(1, -80, 1, 0), Position = UDim2.fromOffset(10, 0),
 	BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 13,
-	TextColor3 = THEME.text, TextXAlignment = Enum.TextXAlignment.Left, Text = "MaruClone  |  Blox Fruits",
+	TextColor3 = THEME.text, TextXAlignment = Enum.TextXAlignment.Left, Text = "LhareHUB  |  Blox Fruits",
 }, bar)
 local close = inst("TextButton", {
 	Size = UDim2.fromOffset(26, 26), Position = UDim2.new(1, -32, 0, 4),
@@ -449,7 +449,7 @@ end
 
 local fab = inst("TextButton", {
 	Size = UDim2.fromOffset(46, 46), Position = UDim2.new(0, 12, 0.5, 0), AnchorPoint = Vector2.new(0, 0.5),
-	BackgroundColor3 = THEME.panel, Text = "M", TextColor3 = THEME.accent, Font = Enum.Font.GothamBlack,
+	BackgroundColor3 = THEME.panel, Text = "L", TextColor3 = THEME.accent, Font = Enum.Font.GothamBlack,
 	TextSize = 16, BorderSizePixel = 0, Visible = false,
 }, gui)
 inst("UICorner", { CornerRadius = UDim.new(1, 0) }, fab)
@@ -470,7 +470,7 @@ local function loop(cond, interval, fn)
 	track(RunService.Heartbeat:Connect(function()
 		if S.unloaded or not cond() then return end
 		local ok, err = pcall(fn)
-		if not ok then warn("[MaruClone]", err) end
+		if not ok then warn("[LhareHUB]", err) end
 	end))
 end
 
@@ -671,12 +671,12 @@ label(pMisc, "target level: " .. Flags.HopAt)
 local pCfg = tab("Config")
 button(pCfg, "Simpan Config", function()
 	if not writefile then return Notify("Config", "executor tanpa file io") end
-	writefile("MaruClone.json", HttpService:JSONEncode(Flags))
+	writefile("LhareHUB.json", HttpService:JSONEncode(Flags))
 	Notify("Config", "tersimpan")
 end)
 button(pCfg, "Muat Config", function()
-	if not (isfile and isfile("MaruClone.json")) then return Notify("Config", "belum ada") end
-	local ok, data = pcall(HttpService.JSONDecode, HttpService, readfile("MaruClone.json"))
+	if not (isfile and isfile("LhareHUB.json")) then return Notify("Config", "belum ada") end
+	local ok, data = pcall(HttpService.JSONDecode, HttpService, readfile("LhareHUB.json"))
 	if not ok then return end
 	for k, v in pairs(data) do
 		if Flags[k] ~= nil and type(Flags[k]) == type(v) then Flags[k] = v end
@@ -691,15 +691,15 @@ openTab(1)
 -- unload
 ---------------------------------------------------------------------------
 
-getgenv().MaruClone = {
+getgenv().LhareHUB = {
 	flags = Flags,
 	unload = function()
 		S.unloaded = true
 		for k in pairs(Flags) do Flags[k] = false end
 		for _, c in ipairs(S.conns) do pcall(function() c:Disconnect() end) end
 		if gui then gui:Destroy() end
-		getgenv().MaruClone = nil
+		getgenv().LhareHUB = nil
 	end,
 }
 
-Notify("MaruClone", "loaded - " .. LP.Name)
+Notify("LhareHUB", "loaded - " .. LP.Name)

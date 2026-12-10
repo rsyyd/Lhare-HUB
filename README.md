@@ -1,6 +1,6 @@
 # Lhare HUB — Blox Fruits
 
-Script client-side, style Maru HUB: window gelap, rail tab, toggle pill, bisa di-drag di HP.
+Script client-side, style Lhare HUB: window gelap, rail tab, toggle pill, bisa di-drag di HP.
 
 ## Pakai
 

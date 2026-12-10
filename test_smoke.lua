@@ -175,8 +175,8 @@ if not tf then fail("toggle Auto Farm Level tidak ada") end
 
 -- tick farm
 for _ = 1, 40 do Heartbeat:Fire() end
-local G = rawget(_G, "MaruClone")
-if not G then fail("getgenv().MaruClone tidak diset") end
+local G = rawget(_G, "LhareHUB")
+if not G then fail("getgenv().LhareHUB tidak diset") end
 if G and G.flags.Quest == 1 then fail("x") end
 if not G.flags.Quest then end
 
@@ -210,8 +210,8 @@ if not moved then fail("chest tidak teleport") end
 
 -- unload
 if G then G.unload() end
-if rawget(_G, "MaruClone") then fail("unload tidak membersihkan getgenv") end
-if rawget(_G, "MaruClone") and getgenv().MaruClone then fail("unload leak") end
+if rawget(_G, "LhareHUB") then fail("unload tidak membersihkan getgenv") end
+if rawget(_G, "LhareHUB") and getgenv().LhareHUB then fail("unload leak") end
 
 if #shown == 0 then fail("tidak ada notifikasi") end
 if #warns > 0 then io.write("warns=" .. #warns .. " ")
